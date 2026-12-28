@@ -1,0 +1,318 @@
+/* ==========================================================================
+   Aethergard — Design System: Obsidian, Warm Stone & Brushed Aged Gold
+   Refined, modern dark-fantasy RPG UI tailored for Desktop & Mobile devices.
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces */
+  --bg-obsidian: #0f0e0d;
+  --bg-surface: rgba(18, 16, 14, 0.88);
+  --bg-surface-strong: rgba(15, 14, 12, 0.95);
+  --bg-surface-elevated: rgba(28, 25, 21, 0.92);
+  --bg-surface-subtle: rgba(255, 248, 234, 0.045);
+  --bg-surface-hover: rgba(212, 176, 106, 0.11);
+
+  /* Borders & Hairlines */
+  --border-subtle: rgba(212, 176, 106, 0.16);
+  --border-medium: rgba(212, 176, 106, 0.32);
+  --border-strong: rgba(224, 190, 120, 0.56);
+  --border-inner: rgba(255, 250, 238, 0.05);
+
+  /* Typography Colors */
+  --text-primary: #f3ede2;
+  --text-secondary: #beb4a3;
+  --text-muted: #857b6b;
+  --text-gold: #dfbe78;
+  --text-gold-bright: #f5deb0;
+
+  /* Organic RPG Status Palette */
+  --hp-start: #942426;
+  --hp-end: #d44340;
+  --hp-soft: rgba(212, 67, 64, 0.22);
+
+  --hunger-start: #9e5d1e;
+  --hunger-end: #e09a40;
+  --hunger-soft: rgba(224, 154, 64, 0.22);
+
+  --stamina-start: #22663c;
+  --stamina-end: #4aa86d;
+  --stamina-soft: rgba(74, 168, 109, 0.22);
+
+  --mana-start: #1e4b82;
+  --mana-end: #4c8fd6;
+  --mana-soft: rgba(76, 143, 214, 0.22);
+
+  --exp-start: #8f6e2d;
+  --exp-end: #e2be71;
+
+  /* Semantic & Rarity Colors */
+  --rarity-common: #c4bbb0;
+  --rarity-uncommon: #68b87a;
+  --rarity-rare: #5da0e6;
+  --rarity-epic: #c78b4b;
+  --rarity-legendary: #ebd07a;
+
+  --danger-safe: #6ab57d;
+  --danger-low: #c9b568;
+  --danger-med: #db8c42;
+  --danger-high: #d95246;
+  --danger-extreme: #e64545;
+
+  /* Typography Families */
+  --font-display: 'Cinzel', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Elevation & Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  --shadow-panel: 0 18px 48px rgba(0, 0, 0, 0.62), 0 1px 0 rgba(255, 248, 232, 0.05) inset;
+  --shadow-hud: 0 8px 24px rgba(0, 0, 0, 0.48);
+  --blur-glass: blur(14px);
+
+  /* Motion */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Safe Area Insets (iOS Notch / Android Cutouts) */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* Textured Obsidian Panel Surface */
+.ag-panel {
+  background:
+    radial-gradient(120% 90% at 10% 0%, rgba(212, 176, 106, 0.065), transparent 55%),
+    linear-gradient(180deg, rgba(24, 21, 18, 0.93) 0%, rgba(14, 13, 11, 0.96) 100%);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: var(--blur-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+  border-radius: var(--radius-md);
+}
+
+.ag-heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text-gold-bright);
+  margin: 0;
+}
+
+/* Primary & Secondary Action Buttons */
+.ag-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 13.5px;
+  letter-spacing: 0.02em;
+  transition:
+    transform 0.16s var(--ease-smooth),
+    background-color 0.18s var(--ease-smooth),
+    border-color 0.18s var(--ease-smooth),
+    box-shadow 0.18s var(--ease-smooth);
+}
+
+.ag-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.ag-btn-primary {
+  background: linear-gradient(180deg, #d7b269 0%, #a9813a 100%);
+  color: #16120c;
+  border: 1px solid rgba(255, 236, 188, 0.45);
+  box-shadow: 0 6px 18px rgba(173, 129, 54, 0.28);
+}
+
+.ag-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #e5c37e 0%, #ba9044 100%);
+  box-shadow: 0 8px 22px rgba(212, 176, 106, 0.36);
+}
+
+.ag-btn-secondary {
+  background: rgba(255, 248, 232, 0.055);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+}
+
+.ag-btn-secondary:hover:not(:disabled) {
+  background: var(--bg-surface-hover);
+  border-color: var(--border-medium);
+}
+
+.ag-btn-danger {
+  background: rgba(168, 42, 42, 0.22);
+  color: #f4b4b2;
+  border: 1px solid rgba(214, 72, 68, 0.42);
+}
+
+.ag-btn-danger:hover:not(:disabled) {
+  background: rgba(190, 48, 48, 0.34);
+}
+
+.ag-btn-sm {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 12.5px;
+}
+
+.ag-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: rgba(18, 16, 14, 0.78);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all 0.16s var(--ease-smooth);
+}
+
+.ag-icon-btn:hover {
+  background: rgba(34, 30, 24, 0.92);
+  border-color: var(--border-medium);
+  color: var(--text-gold-bright);
+}
+
+.ag-icon-btn:active {
+  transform: scale(0.95);
+}
+
+/* Rarity & Tag Chips */
+.ag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: rgba(255, 250, 240, 0.06);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.rarity-common { color: var(--rarity-common); }
+.rarity-uncommon { color: var(--rarity-uncommon); }
+.rarity-rare { color: var(--rarity-rare); }
+.rarity-epic { color: var(--rarity-epic); }
+.rarity-legendary { color: var(--rarity-legendary); }
+
+/* Thin Elegant Scrollbars */
+.ag-scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 176, 106, 0.28) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ag-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ag-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ag-scroll::-webkit-scrollbar-thumb {
+  background: rgba(212, 176, 106, 0.26);
+  border-radius: 999px;
+}
+
+/* Game Root & 3D Viewport */
+.game-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0c0b0a;
+}
+
+.game-canvas-host {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.game-canvas-host canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Keyframes */
+@keyframes agFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes agSlideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes agPulseWarn {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
